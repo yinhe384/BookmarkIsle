@@ -1,0 +1,29 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+*.pem
+*.dpapi
+*.pfx
+key.properties
+keystore.properties
+.env
+.env.*
+node_modules/
+*.zip
+# Local screenshots, test output and library backups
+/*.png
+/tests/*.png
+/tests/backup.json
+/tests/exported.html
+/BookmarkIsle-*.html
+*.json
+!package.json
+!package-lock.json

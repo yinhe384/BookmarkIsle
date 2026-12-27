@@ -1,0 +1,15 @@
+{
+  "name": "bookmark-isle",
+  "private": true,
+  "version": "1.3.0",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node tests/ui.js"
+  },
+  "devDependencies": {
+    "sharp": "0.35.5",
+    "lucide": "1.8.0",
+    "playwright": "1.62.1"
+  }
+}
+
