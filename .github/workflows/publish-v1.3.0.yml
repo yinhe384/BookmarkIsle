@@ -1,0 +1,33 @@
+name: Verify and publish Bookmark Isle v1.3.0
+on:
+  push:
+    branches: ['publish/v1.3.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'yinhe384/BookmarkIsle' && github.actor == 'yinhe384'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check source revision, draft and release artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo='repos/yinhe384/BookmarkIsle'
+          release="$repo/releases/499479655"
+          test "$(gh api "$repo/branches/main" --jq .commit.sha)" = 'a2a6d87249d4c858f04cb4ddf6df718969fa490c'
+          gh api "$release" | jq -e '
+            .draft and (.prerelease == false) and
+            .target_commitish == "main" and .tag_name == "v1.3.0" and
+            .name == "书签岛 v1.3.0" and .author.login == "yinhe384" and
+            (.assets | length == 3) and
+            (all(.assets[]; .state == "uploaded")) and
+            ([.assets[] | {key:.name, value:.digest}] | from_entries) == {
+              "BookmarkIsle-1.3.0.apk": "sha256:0d1de0aa0bfe23e17ac315b494f07112a14d899915c2aef933d0bf4bff8dbc7f",
+              "BookmarkIsle-Desktop.html": "sha256:caa25100c67ee8904fa7defacdb49820ce69334e340143c7a8e974dc8c6aa97c",
+              "SHA256SUMS.txt": "sha256:242ca3fe56fdd4a9b6cef5e4a0e828ff47679fa6980166fda52ba1228dc4ed68"
+            }'
+          gh api --method PATCH "$release" -f target_commitish='a2a6d87249d4c858f04cb4ddf6df718969fa490c' -F draft=false --jq '.html_url'
